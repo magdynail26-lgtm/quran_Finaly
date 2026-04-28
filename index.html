@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المصحف للتسميع الذكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --main: #064e3b; --gold: #b45309; --bg: #fdfcf6; --frame: #e0d7bc; }
+        body { font-family: 'Tajawal', sans-serif; background: var(--bg); margin: 0; padding-bottom: 250px; overflow-x: hidden; }
+        header { background: var(--main); color: white; padding: 12px; text-align: center; border-bottom: 4px solid var(--gold); }
+        .quran-display { width: 100%; height: 35vh; background: #fff; border-bottom: 2px solid var(--gold); overflow-y: auto; padding: 20px; box-sizing: border-box; text-align: center; background-image: url('https://www.transparenttextures.com/patterns/paper.png'); }
+        .surah-title { font-family: 'Amiri', serif; font-size: 2rem; color: var(--main); background: var(--frame); border: 2px solid var(--gold); padding: 5px 30px; border-radius: 12px; display: inline-block; margin-bottom: 15px; font-weight: bold; }
+        .quran-wrapper { font-family: 'Amiri', serif; font-size: 1.8rem; line-height: 2.5; color: #1a472a; text-align: center; direction: rtl; }
+        .mic-panel { background: #fff; margin: 10px 15px; padding: 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 2px solid var(--main); position: relative; }
+        #transcript { background: #fffde7; padding: 15px; border-radius: 10px; min-height: 100px; color: #d32f2f; font-size: 1.7rem; line-height: 2.2; border: 1.5px dashed var(--gold); text-align: center; font-weight: bold; direction: rtl; }
+        .nav-bar { display: flex; overflow-x: auto; padding: 10px; gap: 8px; background: #e9edea; border-bottom: 1px solid #ccc; scrollbar-width: none; }
+        .s-btn { background: white; border: 1.5px solid var(--main); padding: 8px 15px; border-radius: 20px; cursor: pointer; white-space: nowrap; font-family: 'Amiri', serif; font-weight: bold; }
+        .footer { position: fixed; bottom: 0; width: 100%; background: white; border-top: 5px solid var(--gold); padding: 10px; text-align: center; z-index: 2000; }
+        .btn-style { background: var(--gold); color: white; border: none; padding: 12px; border-radius: 30px; font-weight: bold; cursor: pointer; width: 45%; }
+        select { width: 95%; padding: 10px; border-radius: 10px; border: 2px solid var(--main); font-weight: bold; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<header><h2 style="margin:0; font-family:'Amiri';">المصحف للتسميع الذكي</h2></header>
+
+<div class="quran-display" id="quranContent">
+    <div style="margin-top: 40px; color:#666;">اختر سورة لتبدأ التسميع</div>
+</div>
+
+<div class="mic-panel">
+    <div id="transcript"></div>
+    <div style="display: flex; justify-content: space-around; gap: 10px; margin-top:10px;">
+        <button class="btn-style" id="startBtn">🎤 ابدأ التسميع</button>
+        <button class="btn-style" id="stopBtn" style="display:none; background:#d32f2f;">🛑 إنهاء</button>
+        <button class="btn-style" id="resetBtn" style="background:#666; width:28%;">🔄 إعادة</button>
+    </div>
+</div>
+
+<div class="nav-bar" id="surahNav"></div>
+
+<div class="footer">
+    <select id="reciter">
+        <optgroup label="نخبة القراء">
+            <option value="https://server10.mp3quran.net/minsh/">محمد صديق المنشاوي</option>
+            <option value="https://server11.mp3quran.net/minsh_mjwd/">المنشاوي (مجود)</option>
+            <option value="https://server13.mp3quran.net/husr/">محمود خليل الحصري</option>
+            <option value="https://server7.mp3quran.net/basit/">عبد الباسط (مرتل)</option>
+            <option value="https://server12.mp3quran.net/tblwi/">الطبلاوي</option>
+            <option value="https://server8.mp3quran.net/mustafa/">مصطفى إسماعيل</option>
+            <option value="https://server8.mp3quran.net/bna/">البنا</option>
+            <option value="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option>
+            <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
+            <option value="https://server7.mp3quran.net/shur/">سعود الشريم</option>
+            <option value="https://server9.mp3quran.net/huzayfi/">علي الحذيفي</option>
+            <option value="https://server8.mp3quran.net/ayoub/">محمد أيوب</option>
+            <option value="https://server14.mp3quran.net/jbr/">علي جابر</option>
+            <option value="https://server6.mp3quran.net/abkr/">إدريس أبكر</option>
+            <option value="https://server8.mp3quran.net/frs_a/">فارس عباد</option>
+            <option value="https://server15.mp3quran.net/nufais/">أحمد النفيس</option>
+            <option value="https://server10.mp3quran.net/qtm/">ناصر القطامي</option>
+            <option value="https://server8.mp3quran.net/lhdan/">محمد اللحيدان</option>
+            <option value="https://server7.mp3quran.net/s_gmd/">سعد الغامدي</option>
+            <option value="https://server4.mp3quran.net/shatree/">أبو بكر الشاطري</option>
+        </optgroup>
+    </select>
+    <audio id="mainAudio" controls style="width:95%; height:35px;"></audio>
+</div>
+
+<script>
+    const surahs = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+    const nav = document.getElementById('surahNav');
+    const audio = document.getElementById('mainAudio');
+    const quranDisplay = document.getElementById('quranContent');
+    const transcriptDiv = document.getElementById('transcript');
+
+    surahs.forEach((name, i) => {
+        const btn = document.createElement('button');
+        btn.className = 's-btn';
+        btn.innerText = name;
+        btn.onclick = async function() {
+            quranDisplay.innerHTML = "جاري التحميل...";
+            try {
+                const response = await fetch(`https://api.alquran.cloud/v1/surah/${i+1}/quran-uthmani`);
+                const data = await response.json();
+                let html = `<div class="surah-title">سورة ${name}</div><div class="quran-wrapper">`;
+                data.data.ayahs.forEach(ayah => {
+                    html += `<span>${ayah.text} <b style="color:var(--gold)">﴿${ayah.numberInSurah}﴾</b> </span>`;
+                });
+                quranDisplay.innerHTML = html + `</div>`;
+                quranDisplay.scrollTop = 0;
+            } catch (e) { quranDisplay.innerHTML = "خطأ في الاتصال."; }
+            const srv = document.getElementById('reciter').value;
+            audio.src = srv + (i+1).toString().padStart(3, '0') + '.mp3';
+            audio.play();
+        };
+        nav.appendChild(btn);
+    });
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'ar-SA';
+        recognition.interimResults = false; 
+        recognition.continuous = true; 
+        let isRecording = false;
+        let lastResult = "";
+
+        recognition.onresult = (event) => {
+            let sessionText = "";
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+                if (event.results[i].isFinal) {
+                    let current = event.results[i][0].transcript.trim();
+                    if (lastResult !== current) {
+                        sessionText += current + " "; 
+                        lastResult = current;
+                    }
+                }
+            }
+            if (sessionText) {
+                transcriptDiv.innerText += sessionText;
+            }
+        };
+
+        recognition.onend = () => { if (isRecording) recognition.start(); };
+
+        document.getElementById('startBtn').onclick = () => {
+            isRecording = true; lastResult = "";
+            transcriptDiv.innerText = "";
+            recognition.start();
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('stopBtn').style.display = 'inline-block';
+        };
+
+        document.getElementById('stopBtn').onclick = () => {
+            isRecording = false; recognition.stop();
+            document.getElementById('stopBtn').style.display = 'none';
+            document.getElementById('startBtn').style.display = 'inline-block';
+        };
+
+        document.getElementById('resetBtn').onclick = () => {
+            transcriptDiv.innerText = "";
+            lastResult = "";
+            if (isRecording) { recognition.stop(); }
+        };
+    }
+</script>
+</body>
+</html>
